@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kris送货上门 · 精选外套</title>
+  <meta name="description" content="Kris送货上门：精选女款与男款外套，羽绒服、派克服、滑雪服现货，价格单位为加元（CAD）。" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+
+<body>
+
+  <!-- 圣诞公告栏 -->
+  <div class="xmas-bar">
+    <span>🎄 圣诞特别折扣</span>
+    <span>全部商品额外 <strong>10% OFF</strong>（按原价计算）🎁</span>
+  </div>
+
+  <!-- ============================================================
+       顶部导航
+       ★ 新增分类时：三个页面（index / women / men）的导航一起加
+       ============================================================ -->
+  <nav class="site-nav" aria-label="主导航">
+    <div class="container site-nav__inner">
+      <a class="site-nav__brand" href="index.html">Kris送货上门</a>
+      <ul class="site-nav__links">
+        <li><a href="index.html" aria-current="page">首页</a></li>
+        <li><a href="women.html">女款外套</a></li>
+        <li><a href="men.html">男款外套</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       ★ 常改区域 1：店名 & 标语
+       ============================================================ -->
+  <header class="hero container">
+    <p class="hero__eyebrow">🎄 KRIS · 圣诞精选 🎄</p>
+    <h1 class="hero__title">Kris送货上门</h1>
+    <p class="hero__slogan">把舒服又好看的衣服，送到你家门口。</p>
+    <div class="hero__actions">
+      <a class="btn btn--dark" href="women.html">看女款外套</a>
+      <a class="btn btn--ghost" href="men.html">看男款外套</a>
+    </div>
+    <p class="xmas-offer">🎄 圣诞额外 <strong>10% OFF</strong> · 例：30% OFF + 10% = 40% OFF · 购买任意外套均有圣诞礼物🎁</p>
+  </header>
+
+  <main class="container">
+
+    <!-- ============================================================
+         ★ 常改区域 2：分类入口
+         每个 <a class="category-card"> 就是一张分类卡片。
+         新增分类：复制一整段，改链接、标题、描述和件数，
+         再把新页面的导航补上。
+         ============================================================ -->
+    <section class="category-grid" aria-label="商品分类">
+
+      <!-- 女款外套 -->
+      <a class="category-card" href="women.html"
+         style="--cat-bg:linear-gradient(150deg,#F3E7DA,#E1CFBA)">
+        <div class="category-card__visual">
+          <img class="category-card__photo" src="images/fo_0.jpg" alt="" />
+          <span class="category-card__en">WOMEN</span>
+        </div>
+        <div class="category-card__body">
+          <div>
+            <h2 class="category-card__title">女款外套</h2>
+            <p class="category-card__desc">羽绒服 · 派克服 · 滑雪服 · 马甲 · 雪裤</p>
+          </div>
+          <span class="category-card__count">14 款</span>
+        </div>
+      </a>
+
+      <!-- 男款外套 -->
+      <a class="category-card" href="men.html"
+         style="--cat-bg:linear-gradient(150deg,#E7EAEE,#CFD7DF)">
+        <div class="category-card__visual">
+          <img class="category-card__photo" src="images/mo_0.jpg" alt="" style="object-position: center 20%;" />
+          <span class="category-card__en">MEN</span>
+        </div>
+        <div class="category-card__body">
+          <div>
+            <h2 class="category-card__title">男款外套</h2>
+            <p class="category-card__desc">羽绒服 · 冲锋衣 · 滑雪服 · 马甲 · 雪裤</p>
+          </div>
+          <span class="category-card__count">10 款</span>
+        </div>
+      </a>
+
+    </section>
+
+    <p class="home-note">共 24 款 · 更多品类陆续上架 · 所有价格单位为加元（CAD）</p>
+
+    <section class="coming-soon" aria-label="即将上架">
+      <p class="coming-soon__title">🎁 即将上架</p>
+      <p class="coming-soon__items">
+        <span>🧥 轻薄款</span>
+        <span>🧣 围巾</span>
+        <span>💍 饰品配件</span>
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       ★ 常改区域 3：页脚
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>🎄 Merry Christmas · Kris送货上门</p>
+      <p>库存与折扣以最新信息为准 ❄️</p>
+    </div>
+  </footer>
+
+</body>
+</html>

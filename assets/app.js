@@ -1,0 +1,256 @@
+/* ============================================================
+   Kris送货上门 · 商品详情 / 图片浏览 / 圣诞折后价
+   · 整张卡片可点击
+   · 卡片的 data-gallery 是详情图集，可左右切换
+   · 价格由 data-price + data-discount 自动计算：
+     原价 → 首折价（划掉）→ 圣诞额外 10% OFF 后的价格
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const modal = document.getElementById('modal');
+  if (!modal) return;
+
+  const el = {
+    thumb: document.getElementById('modalThumb'),
+    image: document.getElementById('modalImage'),
+    prev: document.getElementById('modalPrev'),
+    next: document.getElementById('modalNext'),
+    count: document.getElementById('modalCount'),
+    brand: document.getElementById('modalBrand'),
+    title: document.getElementById('modalTitle'),
+    type: document.getElementById('modalType'),
+    stock: document.getElementById('modalStock'),
+    used: document.getElementById('modalUsed'),
+    price: document.getElementById('modalPrice'),
+    off: document.getElementById('modalOff'),
+    sizes: document.getElementById('modalSizes'),
+    colors: document.getElementById('modalColors'),
+    features: document.getElementById('modalFeatures'),
+    note: document.getElementById('modalNote'),
+    close: modal.querySelector('.modal__close')
+  };
+
+  const XMAS_EXTRA = 10; // 圣诞额外 10% OFF
+
+  const stockText = {
+    instock: '现货',
+    last: '仅剩 1 件',
+    soldout: '已售罄'
+  };
+
+  let lastTrigger = null;
+  let gallery = [];
+  let imageIndex = 0;
+  let altBase = '';
+
+  function getText(card, selector) {
+    const node = card.querySelector(selector);
+    return node ? node.textContent.trim() : '';
+  }
+
+  // 数字格式化：1,046.5 / 897
+  function money(value) {
+    const rounded = Math.round(value * 100) / 100;
+    let text = rounded.toFixed(2);
+    if (text.slice(-3) === '.00') text = text.slice(0, -3);
+    const parts = text.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.length > 1 ? parts[0] + '.' + parts[1] : parts[0];
+  }
+
+  // 生成卡片价格区：原价 / 首折（都划掉）+ 圣诞价
+  function priceHtml(price, discountA, discountB) {
+    const low = Math.min(discountA, discountB);
+    const high = Math.max(discountA, discountB);
+    const firstLow = price * (1 - high / 100);
+    const firstHigh = price * (1 - low / 100);
+    const finalLow = price * (1 - (high + XMAS_EXTRA) / 100);
+    const finalHigh = price * (1 - (low + XMAS_EXTRA) / 100);
+    const isRange = Math.abs(firstLow - firstHigh) > 0.004;
+
+    const firstText = isRange
+      ? money(firstLow) + ' 起'
+      : money(firstLow);
+    const finalText = isRange
+      ? money(finalLow) + ' 起'
+      : money(finalLow);
+
+    return '' +
+      '<div class="price__left">' +
+        '<div class="price__was">' +
+          '<span class="price__label">原价</span>' +
+          '<span class="price__strike">' + money(price) + '</span>' +
+        '</div>' +
+        '<div class="price__was">' +
+          '<span class="price__label">首折价</span>' +
+          '<span class="price__strike">' + firstText + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="price__right">' +
+        '<div class="price__now">' +
+          '<span class="price__tag">🎄 圣诞价</span>' +
+          '<span class="price__amount">' + finalText + '</span>' +
+          '<small>CAD</small>' +
+        '</div>' +
+      '</div>';
+  }
+
+  // 页面加载时计算所有卡片价格
+  function initPrices() {
+    document.querySelectorAll('.card[data-price]').forEach(function (card) {
+      const box = card.querySelector('[data-pricebox]');
+      if (!box) return;
+
+      const price = parseFloat(card.dataset.price);
+      if (!isFinite(price) || price <= 0) {
+        box.innerHTML = '<div class="price__left"></div><div class="price__right"><div class="price__now"><span class="price__amount">问价</span></div></div>';
+        return;
+      }
+
+      const discount = parseFloat(card.dataset.discount) || 0;
+      const discountMax = parseFloat(card.dataset.discountMax) || discount;
+      box.innerHTML = priceHtml(price, discount, discountMax);
+    });
+  }
+
+  function renderImage() {
+    if (!gallery.length) {
+      el.image.removeAttribute('src');
+      return;
+    }
+
+    el.image.src = gallery[imageIndex];
+    el.image.alt = gallery.length > 1
+      ? altBase + '（' + (imageIndex + 1) + '/' + gallery.length + '）'
+      : altBase;
+
+    const multiple = gallery.length > 1;
+    el.prev.hidden = !multiple;
+    el.next.hidden = !multiple;
+    el.count.hidden = !multiple;
+    if (multiple) {
+      el.count.textContent = (imageIndex + 1) + ' / ' + gallery.length;
+    }
+  }
+
+  function step(delta) {
+    if (gallery.length < 2) return;
+    imageIndex = (imageIndex + delta + gallery.length) % gallery.length;
+    renderImage();
+  }
+
+  function openModal(card, trigger) {
+    const stock = card.dataset.stock || 'instock';
+    const mainImage = card.querySelector('.card__thumb img');
+    const mainSrc = mainImage ? mainImage.getAttribute('src') : '';
+    const galleryList = (card.dataset.gallery || '')
+      .split('|')
+      .map(function (item) { return item.trim(); })
+      .filter(Boolean);
+
+    gallery = galleryList.length ? galleryList : (mainSrc ? [mainSrc] : []);
+    imageIndex = 0;
+    altBase = mainImage ? mainImage.alt : getText(card, '.card__name');
+
+    el.thumb.classList.toggle('is-soldout', stock === 'soldout');
+    renderImage();
+
+    el.brand.textContent = getText(card, '.card__brand');
+    el.title.textContent = getText(card, '.card__name');
+    el.type.textContent = getText(card, '.card__type');
+
+    // 直接复用卡片上已经算好的价格区
+    const pricebox = card.querySelector('[data-pricebox]');
+    el.price.innerHTML = pricebox ? pricebox.innerHTML : '';
+
+    // 把「再减10%」放到右侧价格块里、圣诞价的左边
+    el.off.textContent = '🎄 再减 10%';
+    el.off.classList.remove('is-hidden');
+    const priceRight = el.price.querySelector('.price__right');
+    if (priceRight && el.off) {
+      priceRight.prepend(el.off);
+    }
+
+    el.stock.textContent = stockText[stock] || stockText.instock;
+    el.stock.classList.toggle('is-soldout', stock === 'soldout');
+    el.used.classList.toggle('is-hidden', card.dataset.used !== 'true');
+
+    el.sizes.textContent = card.dataset.sizes || '—';
+    el.colors.textContent = card.dataset.colors || '—';
+
+    el.features.innerHTML = '';
+    (card.dataset.features || '')
+      .split('|')
+      .map(function (item) { return item.trim(); })
+      .filter(Boolean)
+      .forEach(function (item) {
+        const li = document.createElement('li');
+        li.textContent = item;
+        el.features.appendChild(li);
+      });
+
+    el.note.textContent = card.dataset.note || '';
+
+    lastTrigger = trigger || null;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (el.close) el.close.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastTrigger) lastTrigger.focus();
+    lastTrigger = null;
+  }
+
+  // 整张卡片点击
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('click', function (event) {
+      if (event.target.closest('a')) return;
+      openModal(card, card.querySelector('.card__btn'));
+    });
+  });
+
+  el.prev.addEventListener('click', function () { step(-1); });
+  el.next.addEventListener('click', function () { step(1); });
+
+  modal.querySelectorAll('[data-close]').forEach(function (node) {
+    node.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (!modal.classList.contains('is-open')) return;
+
+    if (event.key === 'Escape') {
+      closeModal();
+    } else if (event.key === 'ArrowLeft') {
+      step(-1);
+    } else if (event.key === 'ArrowRight') {
+      step(1);
+    }
+  });
+
+  let touchStartX = null;
+  el.thumb.addEventListener('touchstart', function (event) {
+    touchStartX = event.touches[0].clientX;
+  }, { passive: true });
+
+  el.thumb.addEventListener('touchend', function (event) {
+    if (touchStartX === null) return;
+    const deltaX = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(deltaX) > 40) {
+      step(deltaX < 0 ? 1 : -1);
+    }
+    touchStartX = null;
+  }, { passive: true });
+
+  el.image.addEventListener('dragstart', function (event) {
+    event.preventDefault();
+  });
+
+  initPrices();
+})();
