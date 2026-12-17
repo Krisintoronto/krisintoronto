@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>饰品背包 · Kris送货上门</title>
+  <meta name="description" content="Kris送货上门饰品背包：ARC'TERYX Index 40 攀岩包、Lululemon New Crew 22L 背包，现货，价格单位为加元（CAD）。" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+
+<body>
+
+  <!-- 圣诞公告栏 -->
+  <div class="xmas-bar">
+    <span>🎄 圣诞特别折扣</span>
+    <span>全部商品额外 <strong>10% OFF</strong>🎁（按原价计算）</span>
+  </div>
+
+  <!-- 顶部导航（当前页：饰品背包） -->
+  <nav class="site-nav" aria-label="主导航">
+    <div class="container site-nav__inner">
+      <a class="site-nav__brand" href="index.html">Kris送货上门</a>
+      <ul class="site-nav__links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="women.html">女款外套</a></li>
+        <li><a href="men.html">男款外套</a></li>
+        <li><a href="sp.html" aria-current="page">饰品背包</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-head container">
+    <p class="page-head__eyebrow">ACCESSORIES · 饰品</p>
+    <h1 class="page-head__title">饰品背包</h1>
+    <p class="page-head__desc">共 2 款 · 攀岩包与双肩背包，现货。</p>
+    <p class="xmas-offer xmas-offer--page">🎄 圣诞额外 <strong>10% OFF</strong> · 全部商品按原价再减 10% · 购买任意商品均有圣诞礼物🎁</p>
+  </header>
+
+  <main class="container">
+
+    <!-- ============================================================
+         ★ 常改区域：饰品背包商品列表
+         · 新增商品：复制任意一个 <article class="card"> ... </article>
+           整段，粘到最后，再改内容。
+         · 图片：主图用 images/sp/SP01_0.jpg，鼠标悬停图用 _1.jpg；
+           详情图集写在卡片的 data-gallery 里（_1、_2… 按顺序）。
+           sp 目录中为原图，暂未生成压缩版。
+         · 价格：data-price 是原价，data-discount 是初始折扣（%），
+           圣诞额外 10% 由脚本自动计算。
+         · 角标：badge--off 的文字由脚本按实际原价与圣诞价自动计算总折扣，
+           原价后会自动标注 +tax；个别商品可用 data-final-price 指定圣诞价
+           （sp02 当前圣诞价 $80，角标按实际总折扣显示为 32.2% OFF）。
+         · 弹窗信息：data-sizes（尺码/容量）、data-colors（颜色）、
+           data-features（卖点，用 | 分隔）、data-stock（库存）、
+           data-note（补充说明，不需要可删掉这个属性）。
+           data-stock 可选：instock / last / soldout。
+         ============================================================ -->
+    <section class="product-grid" aria-label="饰品背包商品">
+
+      <!-- SP01 · ARC'TERYX Index 40L -->
+      <article class="card"
+               data-price="170"
+               data-discount="20"
+               data-sizes="40L"
+               data-colors="黑金 / 深灰 / 灰绿"
+               data-features="双 20L 内部分层|可将干净衣物与潮湿装备分开|40L 容量"
+               data-stock="instock"
+               data-gallery="images/sp/SP01_1.jpg|images/sp/SP01_2.jpg|images/sp/SP01_3.jpg|images/sp/SP01_4.jpg|images/sp/SP01_5.jpg|images/sp/SP01_6.jpg|images/sp/SP01_7.jpg|images/sp/SP01_8.jpg">
+        <div class="card__thumb">
+          <img class="card__img" src="images/sp/SP01_0.jpg" alt="ARC&#x27;TERYX Index 40 攀岩包" loading="lazy" />
+          <img class="card__img card__img--hover" src="images/sp/SP01_1.jpg" alt="" aria-hidden="true" loading="lazy" />
+          <span class="badge badge--off">30% OFF</span>
+        </div>
+        <div class="card__body">
+          <div class="card__head">
+            <span class="card__brand">ARC&#x27;TERYX</span>
+            <span class="card__type">攀岩包</span>
+          </div>
+          <h3 class="card__name">Index 40</h3>
+          <div class="card__specs">
+            <span class="card__colors"><em>颜色</em>黑金 / 深灰 / 灰绿</span>
+            <span class="card__sizes"><em>尺码</em>40L</span>
+          </div>
+          <div class="card__bottom">
+            <div class="card__pricebox" data-pricebox></div>
+            <button class="card__btn" type="button" data-detail>查看详情</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- SP02 · Lululemon New Crew 22L -->
+      <article class="card"
+               data-price="118"
+               data-discount="30"
+               data-final-price="80"
+               data-sizes="22L"
+               data-colors="薰衣草紫 / 象牙白 / 曜石黑"
+               data-features="防泼水|侧边可容纳水壶|内可放 16 寸电脑|22L 双肩背包"
+               data-stock="instock"
+               data-gallery="images/sp/SP02_1.jpg|images/sp/SP02_2.jpg|images/sp/SP02_3.jpg|images/sp/SP02_4.jpg|images/sp/SP02_5.jpg|images/sp/SP02_6.jpg|images/sp/SP02_7.jpg|images/sp/SP02_8.jpg">
+        <div class="card__thumb">
+          <img class="card__img" src="images/sp/SP02_0.jpg" alt="Lululemon New Crew 22L 双肩背包" loading="lazy" />
+          <img class="card__img card__img--hover" src="images/sp/SP02_1.jpg" alt="" aria-hidden="true" loading="lazy" />
+          <span class="badge badge--off">32.2% OFF</span>
+        </div>
+        <div class="card__body">
+          <div class="card__head">
+            <span class="card__brand">LULULEMON</span>
+            <span class="card__type">双肩背包</span>
+          </div>
+          <h3 class="card__name">New Crew 22L</h3>
+          <div class="card__specs">
+            <span class="card__colors"><em>颜色</em>薰衣草紫 / 象牙白 / 曜石黑</span>
+            <span class="card__sizes"><em>尺码</em>22L</span>
+          </div>
+          <div class="card__bottom">
+            <div class="card__pricebox" data-pricebox></div>
+            <button class="card__btn" type="button" data-detail>查看详情</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>🎄 Merry Christmas · Kris送货上门 · 饰品背包</p>
+      <p>所有价格单位为加元（CAD） · 库存与折扣以最新信息为准 ❄️</p>
+    </div>
+  </footer>
+
+  <!-- 商品详情弹窗（各商品页相同） -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" type="button" data-close aria-label="关闭商品详情">&times;</button>
+      <div class="modal__thumb" id="modalThumb">
+        <img class="modal__image" id="modalImage" alt="" />
+        <button class="modal__nav modal__nav--prev" id="modalPrev" type="button" aria-label="上一张图片">&lsaquo;</button>
+        <button class="modal__nav modal__nav--next" id="modalNext" type="button" aria-label="下一张图片">&rsaquo;</button>
+        <span class="modal__count" id="modalCount"></span>
+      </div>
+      <div class="modal__body">
+        <p class="modal__brand" id="modalBrand"></p>
+        <h2 class="modal__title" id="modalTitle"></h2>
+        <div class="modal__chips">
+          <span class="chip" id="modalType"></span>
+          <span class="chip chip--stock" id="modalStock"></span>
+          <span class="chip chip--used is-hidden" id="modalUsed">USED 二手</span>
+        </div>
+        <div class="modal__price-row">
+          <div class="modal__price" id="modalPrice"></div>
+          <span class="chip chip--off" id="modalOff"></span>
+        </div>
+        <dl class="modal__rows">
+          <div class="modal__row">
+            <dt>尺码</dt>
+            <dd id="modalSizes"></dd>
+          </div>
+          <div class="modal__row">
+            <dt>颜色</dt>
+            <dd id="modalColors"></dd>
+          </div>
+        </dl>
+        <p class="modal__label">细节</p>
+        <ul class="modal__features" id="modalFeatures"></ul>
+        <p class="modal__note" id="modalNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

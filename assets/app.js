@@ -4,6 +4,9 @@
    · 卡片的 data-gallery 是详情图集，可左右切换
    · 价格由 data-price + data-discount 自动计算：
      原价 → 首折价（划掉）→ 圣诞额外 10% OFF 后的价格
+   · 角标的折扣自动显示「总折扣」，按实际原价与圣诞价计算
+   · 个别商品可用 data-final-price 手动指定「圣诞价」
+   · 原价后统一标注 +tax（价格未含税）
    ============================================================ */
 (function () {
   'use strict';
@@ -59,8 +62,34 @@
     return parts.length > 1 ? parts[0] + '.' + parts[1] : parts[0];
   }
 
+  // 百分比最多保留 1 位小数：30 / 35.4 / 40
+  function percentText(value) {
+    const rounded = Math.round(value * 10) / 10;
+    return rounded % 1 === 0 ? String(rounded) : rounded.toFixed(1);
+  }
+
+  // 角标显示总折扣：按实际原价与最终圣诞价计算
+  function setTotalDiscountBadge(card, price, discountA, discountB, finalOverride) {
+    const badge = card.querySelector('.badge--off');
+    if (!badge) return;
+
+    if (isFinite(finalOverride) && finalOverride > 0) {
+      const actual = ((price - finalOverride) / price) * 100;
+      badge.textContent = percentText(actual) + '% OFF';
+      return;
+    }
+
+    const low = Math.min(discountA, discountB) + XMAS_EXTRA;
+    const high = Math.max(discountA, discountB) + XMAS_EXTRA;
+    const isRange = Math.abs(high - low) > 0.004;
+
+    badge.textContent = isRange
+      ? percentText(low) + '–' + percentText(high) + '% OFF'
+      : percentText(high) + '% OFF';
+  }
+
   // 生成卡片价格区：原价 / 首折（都划掉）+ 圣诞价
-  function priceHtml(price, discountA, discountB) {
+  function priceHtml(price, discountA, discountB, finalOverride) {
     const low = Math.min(discountA, discountB);
     const high = Math.max(discountA, discountB);
     const firstLow = price * (1 - high / 100);
@@ -72,15 +101,18 @@
     const firstText = isRange
       ? money(firstLow) + ' 起'
       : money(firstLow);
-    const finalText = isRange
-      ? money(finalLow) + ' 起'
-      : money(finalLow);
+    const finalText = isFinite(finalOverride) && finalOverride > 0
+      ? money(finalOverride)
+      : (isRange ? money(finalLow) + ' 起' : money(finalLow));
 
     return '' +
       '<div class="price__left">' +
         '<div class="price__was">' +
           '<span class="price__label">原价</span>' +
-          '<span class="price__strike">' + money(price) + '</span>' +
+          '<span class="price__value">' +
+            '<span class="price__strike">' + money(price) + '</span>' +
+            '<span class="price__tax">+tax</span>' +
+          '</span>' +
         '</div>' +
         '<div class="price__was">' +
           '<span class="price__label">首折价</span>' +
@@ -110,7 +142,9 @@
 
       const discount = parseFloat(card.dataset.discount) || 0;
       const discountMax = parseFloat(card.dataset.discountMax) || discount;
-      box.innerHTML = priceHtml(price, discount, discountMax);
+      const finalOverride = parseFloat(card.dataset.finalPrice);
+      box.innerHTML = priceHtml(price, discount, discountMax, finalOverride);
+      setTotalDiscountBadge(card, price, discount, discountMax, finalOverride);
     });
   }
 
@@ -164,11 +198,13 @@
     const pricebox = card.querySelector('[data-pricebox]');
     el.price.innerHTML = pricebox ? pricebox.innerHTML : '';
 
-    // 把「再减10%」放到右侧价格块里、圣诞价的左边
+    // 把「再减10%」放到右侧价格块里、圣诞价的左边；问价商品不显示该标签
+    const priceValue = parseFloat(card.dataset.price);
+    const hasPrice = isFinite(priceValue) && priceValue > 0;
     el.off.textContent = '🎄 再减 10%';
-    el.off.classList.remove('is-hidden');
+    el.off.classList.toggle('is-hidden', !hasPrice);
     const priceRight = el.price.querySelector('.price__right');
-    if (priceRight && el.off) {
+    if (hasPrice && priceRight && el.off) {
       priceRight.prepend(el.off);
     }
 

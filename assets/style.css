@@ -50,7 +50,7 @@ button:focus-visible {
 }
 
 /* ============================================================
-   顶部导航（三个页面保持一致，新增分类时记得每页都加）
+   顶部导航（各页面保持一致，新增分类时记得每页都加）
    ============================================================ */
 .site-nav {
   position: sticky;
@@ -186,7 +186,7 @@ button:focus-visible {
 /* ---------- 分类入口卡片 ---------- */
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 24px;
   padding: 6px 0 10px;
 }
@@ -1185,10 +1185,22 @@ body::before {
   font-size: 9px;
   letter-spacing: .04em;
 }
+.price__value {
+  display: inline-flex;
+  align-items: baseline;
+}
+
 .price__strike {
   position: relative;
   display: inline-block;
   font-variant-numeric: tabular-nums;
+}
+
+.price__tax {
+  color: var(--muted);
+  font-size: 0.8em;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 .price__strike::after {
   content: "";
