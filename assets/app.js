@@ -7,6 +7,7 @@
    · 角标的折扣自动显示「总折扣」，按实际原价与圣诞价计算
    · 个别商品可用 data-final-price 手动指定「圣诞价」
    · 原价后统一标注 +tax（价格未含税）
+   · 售罄商品自动排在商品列表最后
    ============================================================ */
 (function () {
   'use strict';
@@ -35,12 +36,36 @@
   };
 
   const XMAS_EXTRA = 10; // 圣诞额外 10% OFF
+  const IS_EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
 
-  const stockText = {
+  const UI = IS_EN ? {
+    original: 'Original',
+    first: 'Sale price',
+    christmas: '🎄 Christmas',
+    fromPrefix: 'from ',
+    fromSuffix: '',
+    ask: 'Ask for price',
+    extraOff: '🎄 Extra 10% off'
+  } : {
+    original: '原价',
+    first: '首折价',
+    christmas: '🎄 圣诞价',
+    fromPrefix: '',
+    fromSuffix: ' 起',
+    ask: '问价',
+    extraOff: '🎄 再减 10%'
+  };
+
+  const stockText = IS_EN ? {
+    instock: 'In stock',
+    last: 'Only 1 left',
+    soldout: 'Sold out'
+  } : {
     instock: '现货',
     last: '仅剩 1 件',
     soldout: '已售罄'
   };
+
 
   let lastTrigger = null;
   let gallery = [];
@@ -99,29 +124,29 @@
     const isRange = Math.abs(firstLow - firstHigh) > 0.004;
 
     const firstText = isRange
-      ? money(firstLow) + ' 起'
+      ? UI.fromPrefix + money(firstLow) + UI.fromSuffix
       : money(firstLow);
     const finalText = isFinite(finalOverride) && finalOverride > 0
       ? money(finalOverride)
-      : (isRange ? money(finalLow) + ' 起' : money(finalLow));
+      : (isRange ? UI.fromPrefix + money(finalLow) + UI.fromSuffix : money(finalLow));
 
     return '' +
       '<div class="price__left">' +
         '<div class="price__was">' +
-          '<span class="price__label">原价</span>' +
+          '<span class="price__label">' + UI.original + '</span>' +
           '<span class="price__value">' +
             '<span class="price__strike">' + money(price) + '</span>' +
             '<span class="price__tax">+tax</span>' +
           '</span>' +
         '</div>' +
         '<div class="price__was">' +
-          '<span class="price__label">首折价</span>' +
+          '<span class="price__label">' + UI.first + '</span>' +
           '<span class="price__strike">' + firstText + '</span>' +
         '</div>' +
       '</div>' +
       '<div class="price__right">' +
         '<div class="price__now">' +
-          '<span class="price__tag">🎄 圣诞价</span>' +
+          '<span class="price__tag">' + UI.christmas + '</span>' +
           '<span class="price__amount">' + finalText + '</span>' +
           '<small>CAD</small>' +
         '</div>' +
@@ -136,7 +161,7 @@
 
       const price = parseFloat(card.dataset.price);
       if (!isFinite(price) || price <= 0) {
-        box.innerHTML = '<div class="price__left"></div><div class="price__right"><div class="price__now"><span class="price__amount">问价</span></div></div>';
+        box.innerHTML = '<div class="price__left"></div><div class="price__right"><div class="price__now"><span class="price__amount">' + UI.ask + '</span></div></div>';
         return;
       }
 
@@ -147,6 +172,29 @@
       setTotalDiscountBadge(card, price, discount, discountMax, finalOverride);
     });
   }
+
+
+  function isSoldOut(card) {
+    return card.dataset.stock === 'soldout' || card.classList.contains('card--soldout');
+  }
+
+  // 售罄商品统一排到商品列表最后
+  function sortSoldOutLast() {
+    document.querySelectorAll('.product-grid').forEach(function (grid) {
+      const cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+      if (!cards.length) return;
+
+      const sorted = cards.filter(function (card) { return !isSoldOut(card); })
+        .concat(cards.filter(function (card) { return isSoldOut(card); }));
+      const changed = sorted.some(function (card, index) {
+        return card !== cards[index];
+      });
+      if (!changed) return;
+
+      sorted.forEach(function (card) { grid.appendChild(card); });
+    });
+  }
+
 
   function renderImage() {
     if (!gallery.length) {
@@ -201,7 +249,7 @@
     // 把「再减10%」放到右侧价格块里、圣诞价的左边；问价商品不显示该标签
     const priceValue = parseFloat(card.dataset.price);
     const hasPrice = isFinite(priceValue) && priceValue > 0;
-    el.off.textContent = '🎄 再减 10%';
+    el.off.textContent = UI.extraOff;
     el.off.classList.toggle('is-hidden', !hasPrice);
     const priceRight = el.price.querySelector('.price__right');
     if (hasPrice && priceRight && el.off) {
@@ -289,4 +337,5 @@
   });
 
   initPrices();
+  sortSoldOutLast();
 })();

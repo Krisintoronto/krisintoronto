@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kris Delivery · Selected Outerwear &amp; Accessories</title>
+  <meta name="description" content="Kris Delivery: selected women's and men's outerwear, accessories and bags. Down jackets, parkas, ski jackets and bags in stock. All prices in Canadian dollars (CAD)." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+
+<body>
+
+  <!-- 圣诞公告栏 -->
+  <div class="xmas-bar">
+    <span>🎄 Christmas Special</span>
+    <span>Extra <strong>10% OFF</strong> on all items (calculated from the original price) 🎁</span>
+  </div>
+
+  <!-- ============================================================
+       顶部导航
+       ★ 新增分类时：各页面（index / women / men / sp）的导航一起加
+       ============================================================ -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container site-nav__inner">
+      <a class="site-nav__brand" href="index-en.html">Kris Delivery</a>
+      <ul class="site-nav__links">
+        <li><a href="index-en.html" aria-current="page">Home</a></li>
+        <li><a href="women-en.html">Women's Outerwear</a></li>
+        <li><a href="men-en.html">Men's Outerwear</a></li>
+        <li><a href="sp-en.html">Accessories &amp; Bags</a></li>
+      </ul>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a class="lang-switch__item" href="index.html" lang="zh-CN">中</a>
+        <span class="lang-switch__sep" aria-hidden="true">/</span>
+        <a class="lang-switch__item is-active" href="index-en.html" lang="en" aria-current="true">Eng</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       ★ 常改区域 1：店名 & 标语
+       ============================================================ -->
+  <header class="hero container">
+    <p class="hero__eyebrow">🎄 KRIS · CHRISTMAS PICKS 🎄</p>
+    <h1 class="hero__title">Kris Delivery</h1>
+    <p class="hero__slogan">Comfortable, stylish clothing delivered to your door.</p>
+    <div class="hero__actions">
+      <a class="btn btn--dark" href="women-en.html">Shop Women's Outerwear</a>
+      <a class="btn btn--ghost" href="men-en.html">Shop Men's Outerwear</a>
+      <a class="btn btn--ghost" href="sp-en.html">Shop Accessories &amp; Bags</a>
+    </div>
+    <p class="xmas-offer">🎄 Extra <strong>10% OFF</strong> · Example: 30% OFF + 10% = 40% OFF · Free Christmas gift with every purchase 🎁</p>
+  </header>
+
+  <main class="container">
+
+    <!-- ============================================================
+         ★ 常改区域 2：分类入口
+         每个 <a class="category-card"> 就是一张分类卡片。
+         新增分类：复制一整段，改链接、标题、描述和件数，
+         再把新页面的导航补上。
+         ============================================================ -->
+    <section class="category-grid" aria-label="Product categories">
+
+      <!-- Women's Outerwear -->
+      <a class="category-card" href="women-en.html"
+         style="--cat-bg:linear-gradient(150deg,#F3E7DA,#E1CFBA)">
+        <div class="category-card__visual">
+          <img class="category-card__photo" src="images/fo_0.jpg" alt="" />
+          <span class="category-card__en">WOMEN</span>
+        </div>
+        <div class="category-card__body">
+          <div>
+            <h2 class="category-card__title">Women's Outerwear</h2>
+            <p class="category-card__desc">Down Jackets · Parkas · Ski Jackets · Vests · Snow Pants</p>
+          </div>
+          <span class="category-card__count">15 items</span>
+        </div>
+      </a>
+
+      <!-- Men's Outerwear -->
+      <a class="category-card" href="men-en.html"
+         style="--cat-bg:linear-gradient(150deg,#E7EAEE,#CFD7DF)">
+        <div class="category-card__visual">
+          <img class="category-card__photo" src="images/mo_0.jpg" alt="" style="object-position: center 20%;" />
+          <span class="category-card__en">MEN</span>
+        </div>
+        <div class="category-card__body">
+          <div>
+            <h2 class="category-card__title">Men's Outerwear</h2>
+            <p class="category-card__desc">Down Jackets · Shell Jackets · Ski Jackets · Vests · Snow Pants</p>
+          </div>
+          <span class="category-card__count">10 items</span>
+        </div>
+      </a>
+
+      <!-- Accessories & Bags -->
+      <a class="category-card" href="sp-en.html"
+         style="--cat-bg:linear-gradient(150deg,#EEECF5,#D7D9E7)">
+        <div class="category-card__visual">
+          <img class="category-card__photo" src="images/sp/SP02_0.jpg" alt="" />
+          <span class="category-card__en">ACCESSORIES</span>
+        </div>
+        <div class="category-card__body">
+          <div>
+            <h2 class="category-card__title">Accessories &amp; Bags</h2>
+            <p class="category-card__desc">Bouldering Bags · Backpacks</p>
+          </div>
+          <span class="category-card__count">2 items</span>
+        </div>
+      </a>
+
+    </section>
+
+    <p class="home-note">27 items in total · More categories coming soon · All prices are in Canadian dollars (CAD)</p>
+
+    <section class="coming-soon" aria-label="Coming soon">
+      <p class="coming-soon__title">🎁 Coming Soon</p>
+      <p class="coming-soon__items">
+        <span>🧥 Lightweight Jackets</span>
+        <span>🧣 Scarves</span>
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       ★ 常改区域 3：页脚
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>🎄 Merry Christmas · Kris Delivery</p>
+      <p>Stock and discounts are subject to the latest information ❄️</p>
+    </div>
+  </footer>
+
+</body>
+</html>

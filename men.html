@@ -26,6 +26,11 @@
         <li><a href="men.html" aria-current="page">男款外套</a></li>
         <li><a href="sp.html">饰品背包</a></li>
       </ul>
+      <div class="lang-switch" role="group" aria-label="语言 / Language">
+        <a class="lang-switch__item is-active" href="men.html" lang="zh-CN" aria-current="true">中</a>
+        <span class="lang-switch__sep" aria-hidden="true">/</span>
+        <a class="lang-switch__item" href="men-en.html" lang="en">Eng</a>
+      </div>
     </div>
   </nav>
 
@@ -54,40 +59,8 @@
            data-note（补充说明，不需要可删掉这个属性）。
            data-stock 可选：instock / last / soldout。
          ============================================================ -->
-    <section class="product-grid" aria-label="男款外套商品">
 
-            <!-- MO01 · MONCLER Grenoble -->
-      <article class="card card--soldout"
-               data-price="2350"
-               data-discount="40"
-               data-sizes="3 / 4"
-               data-colors="黑 / 灰 / 橙"
-               data-features="RECCO® 反射器|90% 白鹅绒|最后一件"
-               data-stock="soldout"
-               data-note="此款已售出；如需同款，可留意后续补货。"
-               data-gallery="images/mo-web/MO01_1.jpg|images/mo-web/MO01_2.jpg|images/mo-web/MO01_3.jpg|images/mo-web/MO01_4.jpg|images/mo-web/MO01_5.jpg">
-        <div class="card__thumb">
-          <img class="card__img" src="images/mo-web/MO01_0.jpg" alt="MONCLER Grenoble 羽绒滑雪服" loading="lazy" />
-          <img class="card__img card__img--hover" src="images/mo-web/MO01_1.jpg" alt="" aria-hidden="true" loading="lazy" />
-          <span class="badge badge--soldout">SOLD OUT</span>
-          <span class="badge badge--off">50% OFF</span>
-        </div>
-        <div class="card__body">
-          <div class="card__head">
-            <span class="card__brand">MONCLER</span>
-            <span class="card__type">羽绒滑雪服</span>
-          </div>
-          <h3 class="card__name">Grenoble</h3>
-          <div class="card__specs">
-            <span class="card__colors"><em>颜色</em>黑 / 灰 / 橙</span>
-            <span class="card__sizes"><em>尺码</em>3 / 4</span>
-          </div>
-          <div class="card__bottom">
-            <div class="card__pricebox" data-pricebox></div>
-            <button class="card__btn" type="button" data-detail>查看详情</button>
-          </div>
-        </div>
-      </article>
+    <section class="product-grid" aria-label="男款外套商品">
 
             <!-- MO02 · ARC&#x27;TERYX Solano Down -->
       <article class="card"
@@ -106,7 +79,7 @@
         <div class="card__body">
           <div class="card__head">
             <span class="card__brand">ARC&#x27;TERYX</span>
-            <span class="card__type">羽绒冲锋衣</span>
+            <span class="card__type">羽绒服</span>
           </div>
           <h3 class="card__name">Solano Down</h3>
           <div class="card__specs">
@@ -123,7 +96,7 @@
             <!-- MO03 · ARC&#x27;TERYX Macai -->
       <article class="card"
                data-price="1400"
-               data-discount="20"
+               data-discount="30"
                data-sizes="S / L / XL"
                data-colors="黑 / 灰 / 蓝"
                data-features="可拆帽雪裙|腋下拉链|RECCO® 反射器|90% 灰鹅绒"
@@ -132,7 +105,7 @@
         <div class="card__thumb">
           <img class="card__img" src="images/mo-web/MO03_0.jpg" alt="ARC&#x27;TERYX Macai 羽绒滑雪服" loading="lazy" />
           <img class="card__img card__img--hover" src="images/mo-web/MO03_1.jpg" alt="" aria-hidden="true" loading="lazy" />
-          <span class="badge badge--off">30% OFF</span>
+          <span class="badge badge--off">40% OFF</span>
         </div>
         <div class="card__body">
           <div class="card__head">
@@ -170,9 +143,9 @@
         <div class="card__body">
           <div class="card__head">
             <span class="card__brand">DESCENTE</span>
-            <span class="card__type">羽绒冲锋衣</span>
+            <span class="card__type">羽绒服</span>
           </div>
-          <h3 class="card__name">Athletic</h3>
+          <h3 class="card__name">Athletic 2-in-1</h3>
           <div class="card__specs">
             <span class="card__colors"><em>颜色</em>黑</span>
             <span class="card__sizes"><em>尺码</em>XL</span>
@@ -215,7 +188,6 @@
         </div>
       </article>
 
-
             <!-- UO07 · ALPINE PRO 捷克奥运队服 -->
       <article class="card"
                data-price="368"
@@ -250,7 +222,7 @@
             <!-- MO09 · ARC&#x27;TERYX Atom Vest -->
       <article class="card"
                data-price="260"
-               data-discount="35"
+               data-discount="30"
                data-sizes="XL"
                data-colors="黑"
                data-features="C 棉|轻薄款"
@@ -261,7 +233,7 @@
           <img class="card__img" src="images/mo-web/MO09_0.jpg" alt="ARC&#x27;TERYX Atom Vest 棉马甲" loading="lazy" />
           <img class="card__img card__img--hover" src="images/mo-web/MO09_1.jpg" alt="" aria-hidden="true" loading="lazy" />
           <span class="badge badge--last">LAST ONE</span>
-          <span class="badge badge--off">45% OFF</span>
+          <span class="badge badge--off">40% OFF</span>
         </div>
         <div class="card__body">
           <div class="card__head">
@@ -272,6 +244,70 @@
           <div class="card__specs">
             <span class="card__colors"><em>颜色</em>黑</span>
             <span class="card__sizes"><em>尺码</em>XL</span>
+          </div>
+          <div class="card__bottom">
+            <div class="card__pricebox" data-pricebox></div>
+            <button class="card__btn" type="button" data-detail>查看详情</button>
+          </div>
+        </div>
+      </article>
+
+            <!-- UO12 · ALPINE PRO 捷克奥运队服 -->
+      <article class="card"
+               data-price="565"
+               data-discount="50"
+               data-sizes="M / 2-4XL"
+               data-colors="黑"
+               data-features="内胆可拆|90% 鸭绒"
+               data-stock="instock"
+               data-gallery="images/mo-web/MO12_1.jpg|images/mo-web/MO12_2.jpg|images/mo-web/MO12_3.jpg">
+        <div class="card__thumb">
+          <img class="card__img" src="images/mo-web/MO12_0.jpg" alt="ALPINE PRO 捷克奥运队服 中性滑雪裤" loading="lazy" />
+          <img class="card__img card__img--hover" src="images/mo-web/MO12_1.jpg" alt="" aria-hidden="true" loading="lazy" />
+          <span class="badge badge--off">60% OFF</span>
+        </div>
+        <div class="card__body">
+          <div class="card__head">
+            <span class="card__brand">ALPINE PRO</span>
+            <span class="card__type">羽绒滑雪裤</span>
+          </div>
+          <h3 class="card__name">捷克奥运雪裤</h3>
+          <div class="card__specs">
+            <span class="card__colors"><em>颜色</em>黑</span>
+            <span class="card__sizes"><em>尺码</em>M / 2-4XL</span>
+          </div>
+          <div class="card__bottom">
+            <div class="card__pricebox" data-pricebox></div>
+            <button class="card__btn" type="button" data-detail>查看详情</button>
+          </div>
+        </div>
+      </article>
+
+            <!-- MO01 · MONCLER Grenoble -->
+      <article class="card card--soldout"
+               data-price="2350"
+               data-discount="40"
+               data-sizes="3 / 4"
+               data-colors="黑 / 灰 / 橙"
+               data-features="RECCO® 反射器|90% 白鹅绒|最后一件"
+               data-stock="soldout"
+               data-note="此款已售出；如需同款，可留意后续补货。"
+               data-gallery="images/mo-web/MO01_1.jpg|images/mo-web/MO01_2.jpg|images/mo-web/MO01_3.jpg|images/mo-web/MO01_4.jpg|images/mo-web/MO01_5.jpg">
+        <div class="card__thumb">
+          <img class="card__img" src="images/mo-web/MO01_0.jpg" alt="MONCLER Grenoble 羽绒滑雪服" loading="lazy" />
+          <img class="card__img card__img--hover" src="images/mo-web/MO01_1.jpg" alt="" aria-hidden="true" loading="lazy" />
+          <span class="badge badge--soldout">SOLD OUT</span>
+          <span class="badge badge--off">50% OFF</span>
+        </div>
+        <div class="card__body">
+          <div class="card__head">
+            <span class="card__brand">MONCLER</span>
+            <span class="card__type">羽绒滑雪服</span>
+          </div>
+          <h3 class="card__name">Grenoble</h3>
+          <div class="card__specs">
+            <span class="card__colors"><em>颜色</em>黑 / 灰 / 橙</span>
+            <span class="card__sizes"><em>尺码</em>3 / 4</span>
           </div>
           <div class="card__bottom">
             <div class="card__pricebox" data-pricebox></div>
@@ -338,37 +374,6 @@
           <div class="card__specs">
             <span class="card__colors"><em>颜色</em>咨询</span>
             <span class="card__sizes"><em>尺码</em>咨询</span>
-          </div>
-          <div class="card__bottom">
-            <div class="card__pricebox" data-pricebox></div>
-            <button class="card__btn" type="button" data-detail>查看详情</button>
-          </div>
-        </div>
-      </article>
-
-            <!-- UO12 · ALPINE PRO 捷克奥运队服 -->
-      <article class="card"
-               data-price="565"
-               data-discount="60"
-               data-sizes="M / 2-4XL"
-               data-colors="黑"
-               data-features="内胆可拆|90% 鸭绒"
-               data-stock="instock"
-               data-gallery="images/mo-web/MO12_1.jpg|images/mo-web/MO12_2.jpg|images/mo-web/MO12_3.jpg">
-        <div class="card__thumb">
-          <img class="card__img" src="images/mo-web/MO12_0.jpg" alt="ALPINE PRO 捷克奥运队服 中性滑雪裤" loading="lazy" />
-          <img class="card__img card__img--hover" src="images/mo-web/MO12_1.jpg" alt="" aria-hidden="true" loading="lazy" />
-          <span class="badge badge--off">70% OFF</span>
-        </div>
-        <div class="card__body">
-          <div class="card__head">
-            <span class="card__brand">ALPINE PRO</span>
-            <span class="card__type">滑雪裤</span>
-          </div>
-          <h3 class="card__name">捷克奥运雪裤</h3>
-          <div class="card__specs">
-            <span class="card__colors"><em>颜色</em>黑</span>
-            <span class="card__sizes"><em>尺码</em>M / 2-4XL</span>
           </div>
           <div class="card__bottom">
             <div class="card__pricebox" data-pricebox></div>

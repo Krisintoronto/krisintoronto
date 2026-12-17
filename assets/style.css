@@ -1,6 +1,6 @@
 /* ============================================================
    Kris送货上门 · 全站共用样式
-   三个页面（首页 / 女款外套 / 男款外套）共用这一个文件。
+   所有页面（首页 / 女款外套 / 男款外套 / 饰品背包）共用这一个文件。
    改颜色、圆角、字体：只改下面的“全局变量”，全站一起生效。
    ============================================================ */
 
@@ -1877,4 +1877,73 @@ body::before {
 /* v6：中文黑体，英文继续 Georgia */
 :root {
   --font: Georgia, "SimHei", "黑体", "Heiti SC", "STHeiti", "Microsoft YaHei", sans-serif;
+}
+
+/* ============================================================
+   中 / Eng 语言切换按钮
+   ============================================================ */
+.site-nav__links {
+  margin-left: auto;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .55);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lang-switch__item {
+  padding: 5px 8px;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .2s ease, background .2s ease;
+}
+
+.lang-switch__item:hover {
+  color: var(--text);
+}
+
+.lang-switch__item.is-active {
+  background: var(--xmas-red);
+  color: #fff;
+}
+
+.lang-switch__sep {
+  color: var(--line);
+  font-size: 11px;
+}
+
+@media (max-width: 820px) {
+  .site-nav__inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 0;
+    gap: 6px;
+  }
+  .site-nav__links {
+    order: 2;
+    width: 100%;
+    gap: 20px;
+  }
+  .lang-switch {
+    order: 1;
+  }
+}
+
+/* 英文价格标签比中文长，卡片里稍微缩一点，避免挤到圣诞价 */
+html[lang="en"] .card .price__tag {
+  font-size: 14px;
+}
+
+html[lang="en"] .card .price__was {
+  font-size: 12.5px;
 }
