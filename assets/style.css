@@ -1576,7 +1576,7 @@ body::before {
   text-align: right;
 }
 
-/* 价格区：左边原价/首折价，右边圣诞价，按钮在圣诞价下面 */
+/* 价格区：左边原价，右边最终促销价，按钮在最终价下面 */
 .card__bottom {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -1809,7 +1809,7 @@ body::before {
   justify-self: end;
 }
 
-/* 详情：再减10% 在价格左侧，价格整体贴右 */
+/* 详情：促销标签在价格左侧，价格整体贴右 */
 .modal__price-row {
   justify-content: flex-end;
 }
@@ -1839,7 +1839,7 @@ body::before {
   font-size: 11px;
 }
 
-/* 详情：右侧价格块内部，「再减10%」在圣诞价左边 */
+/* 详情：右侧价格块内部，促销标签在最终价左边 */
 .modal__price-row {
   justify-content: flex-end;
 }

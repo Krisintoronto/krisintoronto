@@ -1,11 +1,12 @@
 /* ============================================================
-   Kris送货上门 · 商品详情 / 图片浏览 / 圣诞折后价
+   Kris送货上门 · 商品详情 / 图片浏览 / 促销价
    · 整张卡片可点击
    · 卡片的 data-gallery 是详情图集，可左右切换
-   · 价格由 data-price + data-discount 自动计算：
-     原价 → 首折价（划掉）→ 圣诞额外 10% OFF 后的价格
-   · 角标的折扣自动显示「总折扣」，按实际原价与圣诞价计算
-   · 个别商品可用 data-final-price 手动指定「圣诞价」
+   · 价格由 data-price + data-discount 自动计算最终促销价；
+     页面只显示原价（划掉）与最终价
+   · 个别商品可用 data-final-price 直接指定最终价
+   · 没有原价对比的商品用 data-sale-price 只显示促销价，角标显示 SALE
+   · 角标按实际原价与最终价计算总折扣
    · 原价后统一标注 +tax（价格未含税）
    · 售罄商品自动排在商品列表最后
    ============================================================ */
@@ -35,25 +36,23 @@
     close: modal.querySelector('.modal__close')
   };
 
-  const XMAS_EXTRA = 10; // 圣诞额外 10% OFF
+  const XMAS_EXTRA = 10; // 内部自动计算加成（没有 data-final-price 的商品使用）
   const IS_EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
 
   const UI = IS_EN ? {
     original: 'Original',
-    first: 'Sale price',
     christmas: '🎄 Christmas',
     fromPrefix: 'from ',
     fromSuffix: '',
     ask: 'Ask for price',
-    extraOff: '🎄 Extra 10% off'
+    extraOff: '🎄 Christmas Sale'
   } : {
     original: '原价',
-    first: '首折价',
     christmas: '🎄 圣诞价',
     fromPrefix: '',
     fromSuffix: ' 起',
     ask: '问价',
-    extraOff: '🎄 再减 10%'
+    extraOff: '🎄 圣诞大促销'
   };
 
   const stockText = IS_EN ? {
@@ -113,19 +112,14 @@
       : percentText(high) + '% OFF';
   }
 
-  // 生成卡片价格区：原价 / 首折（都划掉）+ 圣诞价
+  // 生成卡片价格区：原价（划掉）+ 最终促销价
   function priceHtml(price, discountA, discountB, finalOverride) {
     const low = Math.min(discountA, discountB);
     const high = Math.max(discountA, discountB);
-    const firstLow = price * (1 - high / 100);
-    const firstHigh = price * (1 - low / 100);
     const finalLow = price * (1 - (high + XMAS_EXTRA) / 100);
     const finalHigh = price * (1 - (low + XMAS_EXTRA) / 100);
-    const isRange = Math.abs(firstLow - firstHigh) > 0.004;
+    const isRange = Math.abs(finalLow - finalHigh) > 0.004;
 
-    const firstText = isRange
-      ? UI.fromPrefix + money(firstLow) + UI.fromSuffix
-      : money(firstLow);
     const finalText = isFinite(finalOverride) && finalOverride > 0
       ? money(finalOverride)
       : (isRange ? UI.fromPrefix + money(finalLow) + UI.fromSuffix : money(finalLow));
@@ -139,10 +133,6 @@
             '<span class="price__tax">+tax</span>' +
           '</span>' +
         '</div>' +
-        '<div class="price__was">' +
-          '<span class="price__label">' + UI.first + '</span>' +
-          '<span class="price__strike">' + firstText + '</span>' +
-        '</div>' +
       '</div>' +
       '<div class="price__right">' +
         '<div class="price__now">' +
@@ -153,13 +143,39 @@
       '</div>';
   }
 
+  // 无原价对比的商品：只显示一个促销价
+  function saleOnlyPriceHtml(price) {
+    return '' +
+      '<div class="price__left"></div>' +
+      '<div class="price__right">' +
+        '<div class="price__now">' +
+          '<span class="price__tag">' + UI.christmas + '</span>' +
+          '<span class="price__amount">' + money(price) + '</span>' +
+          '<small>CAD</small>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function setSaleBadge(card) {
+    const badge = card.querySelector('.badge--off');
+    if (badge) badge.textContent = 'SALE';
+  }
+
   // 页面加载时计算所有卡片价格
   function initPrices() {
-    document.querySelectorAll('.card[data-price]').forEach(function (card) {
+    document.querySelectorAll('.card[data-price], .card[data-sale-price]').forEach(function (card) {
       const box = card.querySelector('[data-pricebox]');
       if (!box) return;
 
       const price = parseFloat(card.dataset.price);
+      const salePrice = parseFloat(card.dataset.salePrice);
+
+      if ((!isFinite(price) || price <= 0) && isFinite(salePrice) && salePrice > 0) {
+        box.innerHTML = saleOnlyPriceHtml(salePrice);
+        setSaleBadge(card);
+        return;
+      }
+
       if (!isFinite(price) || price <= 0) {
         box.innerHTML = '<div class="price__left"></div><div class="price__right"><div class="price__now"><span class="price__amount">' + UI.ask + '</span></div></div>';
         return;
@@ -246,9 +262,11 @@
     const pricebox = card.querySelector('[data-pricebox]');
     el.price.innerHTML = pricebox ? pricebox.innerHTML : '';
 
-    // 把「再减10%」放到右侧价格块里、圣诞价的左边；问价商品不显示该标签
+    // 把促销标签放到右侧价格块里、最终价的左边；问价商品不显示该标签
     const priceValue = parseFloat(card.dataset.price);
-    const hasPrice = isFinite(priceValue) && priceValue > 0;
+    const salePriceValue = parseFloat(card.dataset.salePrice);
+    const hasPrice = (isFinite(priceValue) && priceValue > 0) ||
+      (isFinite(salePriceValue) && salePriceValue > 0);
     el.off.textContent = UI.extraOff;
     el.off.classList.toggle('is-hidden', !hasPrice);
     const priceRight = el.price.querySelector('.price__right');

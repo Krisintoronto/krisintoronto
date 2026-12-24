@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>饰品背包 · Kris送货上门</title>
-  <meta name="description" content="Kris送货上门饰品背包：ARC'TERYX Index 40 攀岩包、Lululemon New Crew 22L 背包，现货，价格单位为加元（CAD）。" />
+  <title>饰品 · Kris送货上门</title>
+  <meta name="description" content="Kris送货上门饰品：ARC'TERYX Index 40 攀岩包、Lululemon New Crew 22L 背包、CHANEL 双面提花围巾、DIOR 提花围巾、LOEWE 棋盘围巾，现货，价格单位为加元（CAD）。" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 
 <body>
 
   <!-- 圣诞公告栏 -->
-  <div class="xmas-bar">
-    <span>🎄 圣诞特别折扣</span>
-    <span>全部商品额外 <strong>10% OFF</strong>🎁（按原价计算）</span>
+    <div class="xmas-bar">
+    <span>🎄 圣诞大促销</span>
+    <span>全部商品圣诞特惠🎁</span>
   </div>
 
-  <!-- 顶部导航（当前页：饰品背包） -->
+  <!-- 顶部导航（当前页：饰品） -->
   <nav class="site-nav" aria-label="主导航">
     <div class="container site-nav__inner">
       <a class="site-nav__brand" href="index.html">Kris送货上门</a>
@@ -24,7 +24,7 @@
         <li><a href="index.html">首页</a></li>
         <li><a href="women.html">女款外套</a></li>
         <li><a href="men.html">男款外套</a></li>
-        <li><a href="sp.html" aria-current="page">饰品背包</a></li>
+        <li><a href="sp.html" aria-current="page">饰品</a></li>
       </ul>
       <div class="lang-switch" role="group" aria-label="语言 / Language">
         <a class="lang-switch__item is-active" href="sp.html" lang="zh-CN" aria-current="true">中</a>
@@ -36,31 +36,33 @@
 
   <header class="page-head container">
     <p class="page-head__eyebrow">ACCESSORIES · 饰品</p>
-    <h1 class="page-head__title">饰品背包</h1>
-    <p class="page-head__desc">共 2 款 · 攀岩包与双肩背包，现货。</p>
-    <p class="xmas-offer xmas-offer--page">🎄 圣诞额外 <strong>10% OFF</strong> · 全部商品按原价再减 10% · 购买任意商品均有圣诞礼物🎁</p>
+    <h1 class="page-head__title">饰品</h1>
+    <p class="page-head__desc">共 5 款 · 攀岩包、双肩背包与围巾，现货。</p>
+    <p class="xmas-offer xmas-offer--page">🎄 圣诞大促销 · 全部商品圣诞特惠 · 购买任意商品均有圣诞礼物🎁</p>
   </header>
 
   <main class="container">
 
     <!-- ============================================================
-         ★ 常改区域：饰品背包商品列表
+         ★ 常改区域：饰品商品列表
          · 新增商品：复制任意一个 <article class="card"> ... </article>
            整段，粘到最后，再改内容。
          · 图片：主图用 images/sp/SP01_0.jpg，鼠标悬停图用 _1.jpg；
            详情图集写在卡片的 data-gallery 里（_1、_2… 按顺序）。
            sp 目录中为原图，暂未生成压缩版。
-         · 价格：data-price 是原价，data-discount 是初始折扣（%），
-           圣诞额外 10% 由脚本自动计算。
-         · 角标：badge--off 的文字由脚本按实际原价与圣诞价自动计算总折扣，
-           原价后会自动标注 +tax；个别商品可用 data-final-price 指定圣诞价
-           （sp02 当前圣诞价 $80，角标按实际总折扣显示为 32.2% OFF）。
-         · 弹窗信息：data-sizes（尺码/容量）、data-colors（颜色）、
+         · 价格：data-price 是原价，data-discount 是自动计算用的折扣，
+           最终价由脚本自动计算；页面只显示原价与最终价。
+         · 无原价对比：改用 data-sale-price，只显示折后价、不显示原价，
+           右上角标会由脚本自动显示 SALE。
+         · 角标：badge--off 的文字由脚本按实际原价与最终价自动计算总折扣，
+           原价后会自动标注 +tax；个别商品可用 data-final-price 指定最终价
+           （sp02 当前最终价 $80，角标按实际总折扣显示为 32.2% OFF）。
+         · 弹窗信息：data-sizes（尺寸/容量）、data-colors（颜色）、
            data-features（卖点，用 | 分隔）、data-stock（库存）、
            data-note（补充说明，不需要可删掉这个属性）。
            data-stock 可选：instock / last / soldout。
          ============================================================ -->
-    <section class="product-grid" aria-label="饰品背包商品">
+    <section class="product-grid" aria-label="饰品商品">
 
       <!-- SP01 · ARC'TERYX Index 40L -->
       <article class="card"
@@ -84,7 +86,7 @@
           <h3 class="card__name">Index 40</h3>
           <div class="card__specs">
             <span class="card__colors"><em>颜色</em>黑金 / 深灰 / 灰绿</span>
-            <span class="card__sizes"><em>尺码</em>40L</span>
+            <span class="card__sizes"><em>尺寸</em>40L</span>
           </div>
           <div class="card__bottom">
             <div class="card__pricebox" data-pricebox></div>
@@ -116,7 +118,100 @@
           <h3 class="card__name">New Crew 22L</h3>
           <div class="card__specs">
             <span class="card__colors"><em>颜色</em>薰衣草紫 / 象牙白 / 曜石黑</span>
-            <span class="card__sizes"><em>尺码</em>22L</span>
+            <span class="card__sizes"><em>尺寸</em>22L</span>
+          </div>
+          <div class="card__bottom">
+            <div class="card__pricebox" data-pricebox></div>
+            <button class="card__btn" type="button" data-detail>查看详情</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- SP03 · CHANEL 双面提花 -->
+      <article class="card"
+               data-sale-price="270"
+               data-sizes="180 × 35 cm"
+               data-colors="深灰 / 浅灰"
+               data-features="双面提花"
+               data-stock="instock"
+               data-note="原盒原袋。"
+               data-gallery="images/sp/SP03_1.jpg|images/sp/SP03_2.jpg|images/sp/SP03_3.jpg|images/sp/SP03_4.jpg|images/sp/SP03_5.jpg">
+        <div class="card__thumb">
+          <img class="card__img" src="images/sp/SP03_0.jpg" alt="CHANEL 双面提花 围巾" loading="lazy" />
+          <img class="card__img card__img--hover" src="images/sp/SP03_1.jpg" alt="" aria-hidden="true" loading="lazy" />
+          <span class="badge badge--off">SALE</span>
+        </div>
+        <div class="card__body">
+          <div class="card__head">
+            <span class="card__brand">CHANEL</span>
+            <span class="card__type">围巾</span>
+          </div>
+          <h3 class="card__name">双面提花</h3>
+          <div class="card__specs">
+            <span class="card__colors"><em>颜色</em>深灰 / 浅灰</span>
+            <span class="card__sizes"><em>尺寸</em>180 × 35 cm</span>
+          </div>
+          <div class="card__bottom">
+            <div class="card__pricebox" data-pricebox></div>
+            <button class="card__btn" type="button" data-detail>查看详情</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- SP04 · DIOR 提花 -->
+      <article class="card"
+               data-sale-price="230"
+               data-sizes="200 × 45 cm"
+               data-colors="深灰"
+               data-features="提花"
+               data-stock="instock"
+               data-note="原盒原袋。"
+               data-gallery="images/sp/SP04_1.jpg|images/sp/SP04_2.jpg|images/sp/SP04_3.jpg|images/sp/SP04_4.jpg">
+        <div class="card__thumb">
+          <img class="card__img" src="images/sp/SP04_0.png" alt="DIOR 提花 围巾" loading="lazy" />
+          <img class="card__img card__img--hover" src="images/sp/SP04_1.jpg" alt="" aria-hidden="true" loading="lazy" />
+          <span class="badge badge--off">SALE</span>
+        </div>
+        <div class="card__body">
+          <div class="card__head">
+            <span class="card__brand">DIOR</span>
+            <span class="card__type">围巾</span>
+          </div>
+          <h3 class="card__name">提花</h3>
+          <div class="card__specs">
+            <span class="card__colors"><em>颜色</em>深灰</span>
+            <span class="card__sizes"><em>尺寸</em>200 × 45 cm</span>
+          </div>
+          <div class="card__bottom">
+            <div class="card__pricebox" data-pricebox></div>
+            <button class="card__btn" type="button" data-detail>查看详情</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- SP05 · LOEWE 棋盘围巾 -->
+      <article class="card"
+               data-sale-price="120"
+               data-sizes="180 × 38 cm"
+               data-colors="灰 / 粉 / 驼"
+               data-features="棋盘格"
+               data-stock="instock"
+               data-note="无原包装。"
+               data-gallery="images/sp/SP05_1.jpg|images/sp/SP05_2.png|images/sp/SP05_3.png|images/sp/SP05_4.png">
+        <div class="card__thumb">
+          <img class="card__img" src="images/sp/SP05_0.jpg" alt="LOEWE 棋盘围巾" loading="lazy" />
+          <img class="card__img card__img--hover" src="images/sp/SP05_1.jpg" alt="" aria-hidden="true" loading="lazy" />
+          <span class="badge badge--off">SALE</span>
+        </div>
+        <div class="card__body">
+          <div class="card__head">
+            <span class="card__brand">LOEWE</span>
+            <span class="card__type">围巾</span>
+          </div>
+          <h3 class="card__name">棋盘围巾</h3>
+          <div class="card__specs">
+            <span class="card__colors"><em>颜色</em>灰 / 粉 / 驼</span>
+            <span class="card__sizes"><em>尺寸</em>180 × 38 cm</span>
           </div>
           <div class="card__bottom">
             <div class="card__pricebox" data-pricebox></div>
@@ -130,7 +225,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>🎄 Merry Christmas · Kris送货上门 · 饰品背包</p>
+      <p>🎄 Merry Christmas · Kris送货上门 · 饰品</p>
       <p>所有价格单位为加元（CAD） · 库存与折扣以最新信息为准 ❄️</p>
     </div>
   </footer>
@@ -160,7 +255,7 @@
         </div>
         <dl class="modal__rows">
           <div class="modal__row">
-            <dt>尺码</dt>
+            <dt>尺寸</dt>
             <dd id="modalSizes"></dd>
           </div>
           <div class="modal__row">
