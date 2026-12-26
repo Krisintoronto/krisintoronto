@@ -1959,11 +1959,6 @@ html[lang="en"] .card .price__was {
   margin: 0 auto 18px;
 }
 
-.site-footer__qr-link {
-  display: inline-block;
-  line-height: 0;
-}
-
 .site-footer__qr-image {
   display: block;
   width: 160px;
