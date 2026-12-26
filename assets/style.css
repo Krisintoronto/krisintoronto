@@ -1947,3 +1947,37 @@ html[lang="en"] .card .price__tag {
 html[lang="en"] .card .price__was {
   font-size: 12.5px;
 }
+
+/* ============================================================
+   页脚：扫码访问网站
+   ============================================================ */
+.site-footer__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 18px;
+}
+
+.site-footer__qr-link {
+  display: inline-block;
+  line-height: 0;
+}
+
+.site-footer__qr-image {
+  display: block;
+  width: 160px;
+  height: 160px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: var(--shadow);
+}
+
+.site-footer__qr-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .04em;
+}
